@@ -3,7 +3,7 @@ import { cp, mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 await build({
-  entryPoints: ["src/server/index.ts"],
+  entryPoints: ["src/server/lesson-entry.mjs"],
   outfile: "dist/server/index.mjs",
   bundle: true,
   platform: "node",
@@ -14,8 +14,6 @@ await build({
     js: 'import { createRequire as createBundleRequire } from "node:module"; const require = createBundleRequire(import.meta.url);',
   },
 });
-
-// sharp loads its native addon and libvips at runtime from the release directory.
 const sharpRequire = createRequire(import.meta.resolve("sharp"));
 const libc = process.platform === "linux" && !process.report.getReport().header.glibcVersionRuntime ? "musl" : "";
 const target = `${process.platform}${libc}-${process.arch}`;
