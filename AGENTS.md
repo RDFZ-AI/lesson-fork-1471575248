@@ -1,7 +1,7 @@
 <!-- RDFZ lesson integration -->
 # 拾光课件接入说明
 
-本候选使用 class 模式和官方 rdfz-runtime/server.cjs。build 先执行 Vite，再由 scripts/build-server.mjs 将 hosted.ts、官方 SDK 和业务代码打包至 dist/server/index.mjs；静态资源在 dist/public，并生成 intro.html。sharp 及当前平台已安装的原生依赖复制到 dist/node_modules。发布时必须携带整个 dist。静态首页作为无需学生或教师身份的健康检查，不初始化业务目录、不获取锁。此候选未实际运行构建、类型检查和测试。
+本候选使用 class 模式和官方 rdfz-runtime/server.cjs。build 先执行 Vite，再由 scripts/build-server.mjs 将 hosted.ts、官方 SDK 和业务代码打包至 dist/server/index.mjs；静态资源在 dist/public，并生成 intro.html。sharp 的 JavaScript 已打入服务入口，构建脚本将目标平台的原生模块和 libvips 复制到 dist/server/node_modules。部署时将 dist/server 和 dist/public 分别发布为 server 和 public。静态首页作为无需学生或教师身份的健康检查，不初始化业务目录、不获取锁。
 
 平台请求由 startLessonApplication 校验，hosted.ts 仅将已确认身份且具有 dataScope.dataRoot 的业务请求转交内部 Express。每次内部请求通过一次性随机键绑定自己的上下文，AsyncLocalStorage 解析当前学生或教师；客户端身份头不参与授权。平台 guest 也是已确认的平台学生身份，映射到应用 student；没有 context.student 和 context.teacher 才是匿名。teacher 映射到原有 admin，复用管理交付界面，没有新建教师后台或公共终端授权。
 
